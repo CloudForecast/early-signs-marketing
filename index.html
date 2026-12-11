@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EarlySigns — Enterprise SaaS Demand Signals</title>
+  <title>SaaSDemand Technology Customer Intelligence (TCI) | EarlySigns</title>
+  <meta name="description" content="The SaaSDemand TCI Dataset by EarlySigns shows which companies require each enterprise software vendor, and how that customer base is changing, as a daily point-in-time signal for forecasting software revenue.">
+  <meta property="og:title" content="SaaSDemand Technology Customer Intelligence (TCI) | EarlySigns">
+  <meta property="og:description" content="Which companies require each enterprise software vendor, and how that customer base is changing. A daily point-in-time signal for forecasting software revenue.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://earlysigns.io/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +24,7 @@
       --muted:  #6b7c74;
       --dark:   #3a3a38;
       --rule:   #d0ddd6;
-      --accent: #1A4A2E;
+      --accent: #1f4a2c;
       --pale:   #eef4f0;
     --noise:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.1 0 0 0 0 0.29 0 0 0 0 0.18 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
     }
@@ -97,6 +102,15 @@
 
     .nav-logo em { color: var(--accent); font-style: italic; }
 
+    .nav-brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
+
+    .nav-byline {
+      font-size: 0.75rem;
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400;
+    }
+
     .nav-links {
       display: flex;
       gap: 36px;
@@ -146,7 +160,7 @@
 
     .hero-headline {
       font-family: 'Instrument Serif', serif;
-      font-size: clamp(2.5rem, 5.5vw, 5.5rem);
+      font-size: clamp(2.25rem, 5vw, 4.75rem);
       line-height: 1.08;
       letter-spacing: -0.02em;
       max-width: 1100px;
@@ -158,6 +172,28 @@
     }
 
     .hero-headline em { font-style: italic; color: var(--accent); }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.1s ease forwards;
+    }
+
+    .hero-proof {
+      font-size: 0.9375rem;
+      color: var(--dark);
+      margin-top: 40px;
+      max-width: 620px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.55s ease forwards;
+    }
+
+    .hero-proof strong { font-weight: 500; color: var(--ink); }
 
     .hero-sub {
       font-size: 1.5rem;
@@ -419,11 +455,7 @@
       max-width: 720px;
     }
 
-    .faq-item {
-      padding: 32px 0;
-      border-bottom: 1px solid var(--rule);
-      cursor: pointer;
-    }
+    .faq-item { border-bottom: 1px solid var(--rule); }
 
     .faq-q {
       font-family: 'Inter', sans-serif;
@@ -435,7 +467,12 @@
       justify-content: space-between;
       align-items: center;
       gap: 24px;
+      padding: 32px 0;
+      cursor: pointer;
+      list-style: none;
     }
+
+    .faq-q::-webkit-details-marker { display: none; }
 
     .faq-q::after {
       content: '+';
@@ -446,18 +483,17 @@
       transition: transform 0.25s;
     }
 
-    .faq-item.open .faq-q::after { transform: rotate(45deg); }
+    .faq-q:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    .faq-item[open] .faq-q::after { transform: rotate(45deg); }
 
     .faq-a {
       font-size: 0.9375rem;
       color: var(--dark);
       line-height: 1.75;
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s ease, margin-top 0.3s ease;
+      padding-bottom: 32px;
+      margin-top: -12px;
     }
-
-    .faq-item.open .faq-a { max-height: 400px; margin-top: 16px; }
 
     /* ── CTA ── */
     .cta-section { text-align: center; padding: 160px 0; }
@@ -517,7 +553,10 @@
     @media (max-width: 768px) {
       .inner, .nav-inner { padding: 0 24px; }
       .nav-inner { padding-top: 20px; padding-bottom: 20px; }
-      .nav-links { display: none; }
+      .nav-links li:not(.nav-cta-item) { display: none; }
+      .nav-byline { display: none; }
+      .hero-sub, .section-body-lg { font-size: 1.2rem; }
+      .signal-tag { width: 130px; }
       .hero { padding: 100px 24px 80px; }
       .hero-stat-row { gap: 32px; flex-wrap: wrap; }
       section { padding: 80px 0; }
@@ -538,119 +577,124 @@
 <!-- NAV -->
 <nav>
   <div class="nav-inner">
-    <div class="nav-logo"><em>Early</em>Signs</div>
+    <a href="#top" class="nav-brand">
+      <span class="nav-logo"><em>Early</em>Signs</span>
+      <span class="nav-byline">by CloudForecast</span>
+    </a>
     <ul class="nav-links">
-      <li><a href="#how-it-works">What We Track</a></li>
-      <li><a href="#signal-types">Coverage</a></li>
+      <li><a href="#what-it-measures">What It Measures</a></li>
+      <li><a href="#coverage">Coverage</a></li>
       <li><a href="#faq">FAQ</a></li>
-      <li><a href="https://savvycal.com/CloudForecast/earlysigns-by-cloudforecast" target="_blank" class="nav-cta">Book a Demo</a></li>
+      <li class="nav-cta-item"><a href="https://savvycal.com/CloudForecast/earlysigns-by-cloudforecast" target="_blank" rel="noopener" class="nav-cta">Book a Demo</a></li>
     </ul>
   </div>
 </nav>
 
 <!-- HERO -->
-<div class="hero textured">
+<div class="hero textured" id="top">
   <div class="inner">
-    <h1 class="hero-headline"><em>Enterprise SaaS Demand Signals</em></h1>
-    <p class="hero-sub">See which enterprise software vendors are gaining, retaining, or potentially losing enterprise demand share before it shows up in earnings.</p>
+    <p class="hero-eyebrow">Enterprise software revenue forecasting signals</p>
+    <h1 class="hero-headline">SaaSDemand <em>Technology Customer Intelligence</em> (TCI)</h1>
+    <p class="hero-sub">The SaaSDemand TCI Dataset by EarlySigns shows which companies require each enterprise software vendor, and how that customer base is changing, as a daily point-in-time signal for forecasting software revenue.</p>
     <div class="hero-actions">
-      <a href="https://savvycal.com/CloudForecast/earlysigns-by-cloudforecast" target="_blank" class="btn-primary">Book a Demo</a>
-      <a href="#how-it-works" class="btn-ghost">Learn More →</a>
+      <a href="https://savvycal.com/CloudForecast/earlysigns-by-cloudforecast" target="_blank" rel="noopener" class="btn-primary">Book a Demo</a>
+      <a href="#what-it-measures" class="btn-ghost">Learn More →</a>
     </div>
+    <p class="hero-proof"><strong>Backtested by Maiden Century and available on its IDEA platform.</strong> Backtest and out-of-sample results are available on request.</p>
     <div class="hero-stat-row">
       <div class="stat">
-        <div class="stat-num">65</div>
-        <div class="stat-label">Public Tickers Tracked</div>
+        <div class="stat-num">84</div>
+        <div class="stat-label">Software Vendors Covered</div>
       </div>
       <div class="stat">
-        <div class="stat-num">1m+</div>
+        <div class="stat-num">1M+</div>
         <div class="stat-label">Monthly Job Postings</div>
       </div>
       <div class="stat">
-        <div class="stat-num">Since 2020</div>
-        <div class="stat-label">Historical Coverage</div>
+        <div class="stat-num">Jan 2021</div>
+        <div class="stat-label">Signal History From</div>
       </div>
       <div class="stat">
         <div class="stat-num">T+2</div>
-        <div class="stat-label">Signal Delivery</div>
+        <div class="stat-label">Daily Delivery</div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- WHAT WE TRACK -->
-<section id="how-it-works">
+<!-- WHAT IT MEASURES -->
+<section id="what-it-measures">
   <div class="inner">
-    <p class="section-label">What we track</p>
-    <h2 class="section-headline">Job Postings Precede Procurement Decisions.</h2>
-    <p class="section-body-lg">When companies hire for roles requiring Snowflake, Datadog, CrowdStrike, Salesforce, or ServiceNow, those mentions are procurement signals for the named vendor, not just hiring signals for the company posting the job.</p>
-    <p class="section-body-lg">EarlySigns structures those signals into daily, point-in-time data covering 65 publicly traded Enterprise SaaS tickers and 25 private and pre-IPO names, surfacing new customer relationships, churn risk, and share shift before they appear in earnings.</p>
+    <p class="section-label">What it measures</p>
+    <h2 class="section-headline">The Customer Side of Enterprise Software.</h2>
+    <p class="section-body-lg">Most alternative data on software companies measures the vendor itself: its hiring, headcount, web traffic, or sales-team sentiment. The SaaSDemand TCI Dataset measures the vendor's customers.</p>
+    <p class="section-body-lg">When companies hire for roles that require Snowflake, Datadog, CrowdStrike, Salesforce, or ServiceNow, they reveal whose software they run. We turn those requirements into a daily record of each vendor's customer base that can be modelled against reported revenue.</p>
     <div class="how-grid">
       <div class="how-item">
-        <div class="how-title">Revenue trend nowcasting</div>
-        <p class="how-body">Track aggregate vendor mention counts across all job postings over time. Rising counts signal expanding customer demand; declining counts signal contraction. Use signal inflection points in the weeks before a covered ticker reports to build or adjust positions.</p>
+        <div class="how-title">A customer-side view</div>
+        <p class="how-body">See which companies require each vendor's product, with industry, size, and revenue range. To our knowledge, very few datasets measure enterprise software from the customer side.</p>
       </div>
       <div class="how-item">
-        <div class="how-title">Net new logo detection</div>
-        <p class="how-body">Identify when a company begins requiring a specific technology product in job postings. First appearance of Snowflake, Datadog, or CrowdStrike in a company's job descriptions signals a likely new customer relationship, often months before the vendor discloses it in earnings.</p>
+        <div class="how-title">New customers and churn risk</div>
+        <p class="how-body">Every company-vendor relationship carries a first appearance, a last appearance, and a status. That surfaces likely new customers when a company first requires a product, and churn risk when a long-standing one stops.</p>
       </div>
       <div class="how-item">
-        <div class="how-title">Churn signal</div>
-        <p class="how-body">Detect when a previously active company stops posting roles requiring a specific vendor. Using the AT_RISK status on a company surfaces potential contract loss before it surfaces in revenue figures.</p>
+        <div class="how-title">Curated coverage</div>
+        <p class="how-body">Coverage is limited to vendors where job postings reflect real technology requirements. Every vendor has to pass strict qualification rules before it joins the list.</p>
       </div>
       <div class="how-item">
-        <div class="how-title">Share shift analysis</div>
-        <p class="how-body">Track QoQ and YoY momentum across competing vendors in the same category. Compare Datadog vs Dynatrace vs New Relic in observability, or CrowdStrike vs Palo Alto Networks vs Zscaler in cybersecurity, across the same company universe over time.</p>
+        <div class="how-title">Point-in-time and independently tested</div>
+        <p class="how-body">Daily snapshots from January 2021 with no lookahead bias and no revisions. Backtested by Maiden Century in its IDEA platform, with backtest and out-of-sample results available on request.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- COVERAGE -->
-<section id="signal-types">
+<section id="coverage">
   <div class="inner">
     <div class="signals-layout">
       <div class="signals-left">
         <p class="section-label">Coverage</p>
         <h2 class="section-headline">What the data covers.</h2>
-        <p class="section-body">65 publicly traded Enterprise SaaS vendors, including Snowflake, Datadog, CrowdStrike, Salesforce, ServiceNow, and Workday, plus 25 private and pre-IPO names including Databricks, Wiz, and Stripe. The universe of covered vendors is growing. Additional tickers can be added upon request.</p>
+        <p class="section-body">84 enterprise software vendors: 57 public, including Snowflake, Datadog, CrowdStrike, Salesforce, ServiceNow, and Workday, and 27 private, including Databricks and Canva. All vendor tickers map to the Information Technology GICS/13F sector. Additional tickers can be added on request.</p>
         <ul class="signal-list">
-          <li><span class="signal-tag">AI & ML</span> Generative AI, MLOps, vector databases, and AI platforms.</li>
           <li><span class="signal-tag">Cloud Infra</span> CDN, cloud platforms, and developer deployment tooling.</li>
-          <li><span class="signal-tag">Comms & Collab</span> Cloud communications, UCaaS, and CPaaS platforms.</li>
-          <li><span class="signal-tag">CRM & Marketing</span> Customer engagement, marketing automation, and customer support.</li>
           <li><span class="signal-tag">Cybersecurity</span> Endpoint protection, identity, cloud security, and application security testing.</li>
           <li><span class="signal-tag">Data & Analytics</span> Data warehouses, streaming pipelines, search, and NoSQL databases.</li>
           <li><span class="signal-tag">DevOps & Dev Tools</span> CI/CD, containers, artifact management, and incident response.</li>
-          <li><span class="signal-tag">HR & Workforce</span> Payroll, HR management, and workforce optimization.</li>
           <li><span class="signal-tag">IT Operations</span> Service management, automation, and incident response.</li>
           <li><span class="signal-tag">Observability</span> Infrastructure monitoring, APM, and log management.</li>
         </ul>
       </div>
       <div class="signals-right">
         <div class="signal-card">
-          <div class="signal-card-label">Why it's different</div>
-          <p class="signal-card-body">Traditional workforce data answers 'is this company hiring?' EarlySigns answers 'who are Snowflake's customers, how many new ones did they add, and who churned?'</p>
+          <div class="signal-card-label">The dataset at a glance</div>
+          <p class="signal-card-body">Workforce data tells you whether a company is hiring. The SaaSDemand TCI Dataset tells you whose software those hires are required to use.</p>
           <div class="signal-meta">
             <div class="signal-meta-row">
-              <span class="signal-meta-key">Time series</span>
-              <span class="signal-meta-val">Daily since 2020, backtestable</span>
+              <span class="signal-meta-key">History</span>
+              <span class="signal-meta-val">Signals from Jan 2021, built on data from Jan 2020</span>
             </div>
             <div class="signal-meta-row">
-              <span class="signal-meta-key">Signal outputs</span>
-              <span class="signal-meta-val">NEW, ACTIVE, GROWING, DECLINING, AT RISK, INACTIVE</span>
+              <span class="signal-meta-key">Point-in-time</span>
+              <span class="signal-meta-val">Daily snapshots, never revised</span>
+            </div>
+            <div class="signal-meta-row">
+              <span class="signal-meta-key">Signal statuses</span>
+              <span class="signal-meta-val">NEW, ACTIVE, AT RISK, INACTIVE</span>
             </div>
             <div class="signal-meta-row">
               <span class="signal-meta-key">Vendor coverage</span>
-              <span class="signal-meta-val">65 public + 25 pre-IPO</span>
+              <span class="signal-meta-val">57 public + 27 private</span>
             </div>
             <div class="signal-meta-row">
               <span class="signal-meta-key">Geo coverage</span>
               <span class="signal-meta-val">US, CA, UK</span>
             </div>
             <div class="signal-meta-row">
-              <span class="signal-meta-key">Built for</span>
-              <span class="signal-meta-val">fundamental L/S, central data teams & quant funds</span>
+              <span class="signal-meta-key">Delivery</span>
+              <span class="signal-meta-val">3 CSV files daily at T+2 via S3, plus a dashboard</span>
             </div>
           </div>
         </div>
@@ -665,26 +709,42 @@
     <p class="section-label">FAQ</p>
     <h2 class="section-headline">Common questions.</h2>
     <div class="faq-list">
-      <div class="faq-item">
-        <div class="faq-q">What makes EarlySigns different from workforce data providers?</div>
-        <div class="faq-a">Traditional workforce data answers "is this company hiring?" EarlySigns answers a different question entirely — "who are Snowflake's customers, how many new ones did they add, and who churned?" The unit of analysis is the vendor being mentioned, not the company doing the hiring.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">How is the data delivered and how frequently?</div>
-        <div class="faq-a">Data is delivered daily via S3 bucket file drop at T+2. The schema includes ticker symbols, NAICS codes, company size, revenue range, funding stage, and geographic fields — structured for straightforward ingestion into existing research and modeling pipelines. A dashboard is also available for fundamental analysts.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">What is the historical coverage and is it backtest ready?</div>
-        <div class="faq-a">The full dataset is available from January 2020 in a point-in-time format with daily snapshots, no lookahead bias, and no revision to historical records. It is backtest ready out of the box.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">How is the underlying job posting data licensed?</div>
-        <div class="faq-a">EarlySigns sources job posting data exclusively from licensed commercial data providers. All source data is used in accordance with applicable terms. Derived signals are delivered as aggregated, vendor-level outputs rather than raw job posting content. Compliance documentation and DDQ materials are available upon request.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">How do you handle data quality and company name normalization?</div>
-        <div class="faq-a">Raw job postings contain inconsistent and noisy employer name strings. EarlySigns runs a normalization pipeline that maps employer names to canonical entities, enriched with firmographic metadata including ticker symbols, NAICS codes, company size, and funding stage. This ensures signals are accurately attributed before delivery and eliminates double-counting across sources.</div>
-      </div>
+      <details class="faq-item">
+        <summary class="faq-q">What is the SaaSDemand TCI Dataset by EarlySigns?</summary>
+        <div class="faq-a">SaaSDemand Technology Customer Intelligence (TCI) is an EarlySigns dataset that shows which companies require each enterprise software vendor, and how that customer base is changing. It is delivered as a daily point-in-time signal for forecasting software revenue.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">How has it been tested?</summary>
+        <div class="faq-a">Maiden Century backtested the dataset in its IDEA platform against reported KPIs, sell-side consensus, and comparable datasets. The dataset is available on Maiden Century, and backtest and out-of-sample results are available on request.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">What do job postings actually measure?</summary>
+        <div class="faq-a">Which companies require a given vendor's product in the roles they hire for. A first appearance signals a likely new customer, continued mentions indicate an active one, and a long absence flags churn risk. The evidence is job postings, so these are signals of a customer relationship, not confirmed contracts.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">How is this different from workforce data?</summary>
+        <div class="faq-a">Workforce data tells you whether a company is hiring. The SaaSDemand TCI Dataset tells you whose software those hires are required to use, which companies those customers are, and how that customer base changes. The unit of analysis is the vendor being adopted.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">What vendors and geographies are covered?</summary>
+        <div class="faq-a">57 public and 27 private enterprise software vendors, from more than 1 million job postings a month in the US, Canada, and the UK. Additional tickers can be added on request.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">How far back does the data go, and is it backtest ready?</summary>
+        <div class="faq-a">Signals start in January 2021, built on job-posting data from January 2020; the first year is needed for year-over-year comparisons. The dataset is point-in-time, with daily snapshots, no lookahead bias, and no revisions to historical records.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">How is the data delivered?</summary>
+        <div class="faq-a">Daily at T+2, as three CSV files via S3, plus a dashboard for fundamental investors. Files include vendor tickers, company identifiers, NAICS codes, company size, revenue range, geography, rolling signal counts, and signal status.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">How is the data sourced, and is compliance documentation available?</summary>
+        <div class="faq-a">Job postings are licensed from established data providers and were published by employers on public websites. Signals are delivered as aggregated, vendor-level outputs, not raw job posting content. A full FISD-standard DDQ is available on request.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">How do you handle company name normalization?</summary>
+        <div class="faq-a">Raw job postings contain inconsistent employer names. A normalization pipeline maps them to canonical companies, enriched with ticker symbols, NAICS codes, company size, and revenue range, so each requirement is attributed to the right company and counted once.</div>
+      </details>
     </div>
   </div>
 </section>
@@ -693,11 +753,11 @@
 <section id="request-access" class="cta-section textured">
   <div class="inner">
     <p class="section-label">Get started</p>
-    <h2 class="section-headline">Ready to see the signals others miss?</h2>
-    <p class="section-body-lg">Sample data available on request. Full historical dataset backfilled to January 2020.</p>
+    <h2 class="section-headline">Evaluate the SaaSDemand TCI Dataset by EarlySigns.</h2>
+    <p class="section-body-lg">Request a full-feed evaluation across the covered universe. Backtest and out-of-sample results are available on request.</p>
     <div class="cta-actions">
-      <a href="https://savvycal.com/CloudForecast/earlysigns-by-cloudforecast" target="_blank" class="btn-primary">Book a Demo</a>
-      <a href="/cdn-cgi/l/email-protection#ff99908a919b9a8d8cbf9a9e8d93868c9698918cd19690" class="btn-ghost">Get in touch →</a>
+      <a href="https://savvycal.com/CloudForecast/earlysigns-by-cloudforecast" target="_blank" rel="noopener" class="btn-primary">Book a Demo</a>
+      <a href="#" id="git" class="btn-ghost">Request results →</a>
     </div>
   </div>
 </section>
@@ -706,7 +766,7 @@
 <footer>
   <div class="footer-logo">
     <span class="footer-logo-text"><em>Early</em>Signs</span>
-    <span class="footer-byline">a CloudForecast product</span>
+    <span class="footer-byline">by CloudForecast</span>
   </div>
   <div class="footer-copy">
     <span id="fe" style="cursor:pointer; text-decoration:underline;"></span>
@@ -719,25 +779,18 @@
 (function () {
   var u = ['founders', 'earlysigns.io'].join('@');
   var git = document.getElementById('git');
-  if (git) { git.onclick = function(e){ e.preventDefault(); window.location.href = 'mailto:' + u; }; }
+  if (git) { git.onclick = function (e) { e.preventDefault(); window.location.href = 'mailto:' + u; }; }
   var el = document.getElementById('fe');
-  if (el) { el.textContent = u; el.onclick = function(){ window.location.href = 'mailto:' + u; }; }
+  if (el) { el.textContent = u; el.onclick = function () { window.location.href = 'mailto:' + u; }; }
 
-  function initFaq() {
-    var items = document.querySelectorAll('.faq-item');
-    items.forEach(function (item) {
-      item.addEventListener('click', function () {
-        var isOpen = this.classList.contains('open');
-        items.forEach(function (i) { i.classList.remove('open'); });
-        if (!isOpen) { this.classList.add('open'); }
-      });
+  // Keep one FAQ answer open at a time
+  var items = document.querySelectorAll('.faq-item');
+  items.forEach(function (item) {
+    item.addEventListener('toggle', function () {
+      if (!item.open) { return; }
+      items.forEach(function (other) { if (other !== item) { other.open = false; } });
     });
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initFaq);
-  } else {
-    initFaq();
-  }
+  });
 })();
 </script>
 
